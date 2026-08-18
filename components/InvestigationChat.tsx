@@ -51,7 +51,8 @@ export function InvestigationChat({
             <p className="text-[14px] leading-6 text-[var(--rl-text)]">{message.content}</p>
             {message.userFacingReason ? (
               <p className="mt-2 text-[12px] leading-5 text-[var(--rl-muted)]">
-                Why this question? {message.userFacingReason}
+                {message.kind === "question" ? "Why this question?" : "Why this matters:"}{" "}
+                {message.userFacingReason}
               </p>
             ) : null}
           </div>

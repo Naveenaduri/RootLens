@@ -220,11 +220,16 @@ function applyExperimentProposal(
     "complete",
     nextExperiment.title,
   );
+  if (message?.trim()) {
+    next = addMessage(next, {
+      role: "investigator",
+      content: message,
+      kind: "update",
+    });
+  }
   next = addMessage(next, {
     role: "investigator",
-    content:
-      message ||
-      `Can we run a controlled verification: ${experiment.description}`,
+    content: `Can we run a controlled verification: ${nextExperiment.description}`,
     userFacingReason:
       userFacingReason ||
       "An observable, reversible test would confirm or refute the leading hypothesis. RootLens will not execute production changes.",
@@ -449,8 +454,7 @@ function applyAnalysis(state: InvestigationState, result: AnalyzeResult): Invest
     next = addMessage(next, {
       role: "investigator",
       content: result.message,
-      userFacingReason: result.userFacingReason,
-      kind: result.nextAction === "ASK_CLARIFICATION" ? "question" : "update",
+      kind: "update",
     });
   }
 
@@ -464,7 +468,12 @@ function applyAnalysis(state: InvestigationState, result: AnalyzeResult): Invest
 
   if (result.nextAction === "PROPOSE_VERIFICATION" || result.experiment) {
     if (result.experiment) {
-      return applyExperimentProposal(next, result.experiment, result.message, result.userFacingReason);
+      return applyExperimentProposal(
+        next,
+        result.experiment,
+        undefined,
+        result.userFacingReason,
+      );
     }
     return withDuration(setStatus(next, "ANALYZING_EVIDENCE", "Preparing verification"));
   }

@@ -89,12 +89,22 @@ export function addMessage(
   state: InvestigationState,
   message: Omit<Message, "id" | "createdAt">,
 ): InvestigationState {
+  const last = state.messages[state.messages.length - 1];
+  const content = message.content.trim();
+  if (
+    last &&
+    last.role === message.role &&
+    last.content.trim() === content
+  ) {
+    return state;
+  }
   return reconcileInvestigation({
     ...state,
     messages: [
       ...state.messages,
       {
         ...message,
+        content,
         id: createId("msg"),
         createdAt: now(),
       },
