@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+:root {
+  --rl-bg: #070809;
+  --rl-bg-elevated: #0c0e11;
+  --rl-panel: #101318;
+  --rl-panel-2: #151922;
+  --rl-border: rgba(255, 255, 255, 0.07);
+  --rl-border-strong: rgba(255, 255, 255, 0.12);
+  --rl-text: #e8eaee;
+  --rl-muted: #8b929c;
+  --rl-faint: #5c636e;
+  --rl-accent: #7aa2ff;
+  --rl-accent-dim: rgba(122, 162, 255, 0.12);
+  --rl-accent-strong: rgba(122, 162, 255, 0.22);
+  --rl-green: #3ecf8e;
+  --rl-green-dim: rgba(62, 207, 142, 0.12);
+  --rl-amber: #e6b84a;
+  --rl-amber-dim: rgba(230, 184, 74, 0.12);
+  --rl-red: #f07178;
+  --rl-red-dim: rgba(240, 113, 120, 0.12);
+  --rl-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+@theme inline {
+  --color-background: var(--rl-bg);
+  --color-foreground: var(--rl-text);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: dark;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--rl-bg);
+  color: var(--rl-text);
+}
+
+body {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.011em;
+}
+
+* {
+  border-color: var(--rl-border);
+}
+
+::selection {
+  background: var(--rl-accent-strong);
+  color: var(--rl-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--rl-accent);
+  outline-offset: 2px;
+}
+
+.rl-app {
+  min-height: 100dvh;
+  background:
+    radial-gradient(1200px 500px at 50% -120px, rgba(122, 162, 255, 0.08), transparent 60%),
+    linear-gradient(180deg, #0a0c10 0%, var(--rl-bg) 42%);
+}
+
+.rl-kicker {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rl-muted);
+}
+
+.rl-panel {
+  background: var(--rl-panel);
+  border: 1px solid var(--rl-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.rl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    opacity 160ms ease;
+}
+
+.rl-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rl-btn-primary {
+  background: var(--rl-text);
+  color: #0b0d10;
+}
+
+.rl-btn-primary:hover:not(:disabled) {
+  background: #fff;
+}
+
+.rl-btn-ghost {
+  background: transparent;
+  color: var(--rl-text);
+  border-color: var(--rl-border-strong);
+}
+
+.rl-btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.rl-chip {
+  border: 1px solid var(--rl-border);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--rl-muted);
+  font-size: 12px;
+  min-height: 32px;
+  padding: 0 11px;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.rl-chip:hover {
+  color: var(--rl-text);
+  border-color: var(--rl-border-strong);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.rl-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.rl-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.rl-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.rl-conf {
+  height: 4px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.rl-conf-fill {
+  height: 100%;
+  background: var(--rl-accent);
+  transition: width 700ms ease;
+}
+
+.rl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--rl-faint);
+}
+
+.rl-dot-active {
+  background: var(--rl-accent);
+  box-shadow: 0 0 0 4px var(--rl-accent-dim);
+  animation: rl-pulse 1.8s ease-in-out infinite;
+}
+
+.rl-dot-complete {
+  background: var(--rl-green);
+}
+
+@keyframes rl-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes rl-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rl-enter {
+  animation: rl-fade-up 280ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-enter,
+  .rl-dot-active,
+  .rl-conf-fill {
+    animation: none !important;
+    transition: none !important;
+  }
+}
